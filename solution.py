@@ -5,19 +5,19 @@ def solution(board):
 
     #COMPTAGE SUR LES LIGNES
     for i in range(n):
-        for j in range(board[i]):
+        for j in range(len(board[i])-1):
             f_acc += min(board[i][j], board[i][j+1])
 
     #COMPTAGE SUR LES COLONES 
     for i in range(n-1):
-        for j in range(board[i]):
-            f_acc += min(board[i][j], baord[i+1][j])
+        for j in range(len(board[i])):
+            f_acc += min(board[i][j], board[i+1][j])
 
     #COMPTAGE SUR LES HAUTEURS
     for i in range(n):
-        for j in range(board[i]):
+        for j in range(len(board[i])):
             f_acc += max(0, board[i][j])
 
-    f_libre = f_total - f_acc
+    f_libre = f_total - f_acc*2
 
     return f_libre
